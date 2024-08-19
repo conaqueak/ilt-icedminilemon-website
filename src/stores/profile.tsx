@@ -43,6 +43,40 @@ class Profile {
 		}
 	}
 
+	avatar: string = '';
+	avatarUploaded: string = '';
+
+	updateAvatar = (avatar: string) => {
+		this.avatar = avatar;
+	}
+
+	updateAvatarUploaded = (avatar: string) => {
+		this.avatarUploaded = avatar;
+	}
+
+	requestUploadAvatar = async (avatar: string) => {
+		this.updateAvatarUploaded(avatar);
+
+		const token = localStorage.getItem(localStorageKeys.user_token);
+
+		if (token === null) return;
+
+		const requestData = await encryption.encrypt(JSON.stringify({
+			token: token,
+			avatar: this.avatarUploaded
+		}));
+
+		const axiosInstance = axios.create({ timeout: 10000 });
+
+		await axiosInstance.post('http://localhost:4000/api/user/upload-avatar', requestData)
+			.then(response => {
+
+			})
+			.catch(error => {
+
+			});
+	}
+
 	tokenList = [];
 	tokenListSelected: number[] = [];
 
