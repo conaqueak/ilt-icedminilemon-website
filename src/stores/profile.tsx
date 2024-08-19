@@ -104,6 +104,90 @@ class Profile {
 			})
 	}
 
+	updateTokenListSelected = (list: number[]) => {
+		this.tokenListSelected = list;
+	}
+
+	addItemIntoTokenListSelected = (index: number) => {
+		this.tokenListSelected.push(index);
+		this.updateTokenListSelected(deepCopy(this.tokenListSelected));
+	}
+
+	removeItemFromTokenListSelected = (index: number) => {
+		this.tokenListSelected.splice(this.tokenListSelected.indexOf(index), 1);
+		this.updateTokenListSelected(deepCopy(this.tokenListSelected));
+	}
+
+	toggleItemFromTokenListSelected = (index: number) => {
+		if (this.tokenListSelected.includes(index)) {
+			this.removeItemFromTokenListSelected(index);
+		} else {
+			this.addItemIntoTokenListSelected(index);
+		}
+	}
+
+	clearItemFromTokenListSelected = () => {
+		this.updateTokenListSelected([]);
+	}
+
+	selectAllItemFromTokenList = () => {
+		this.updateTokenListSelected(Array.from({ length: this.tokenList.length }, (_, index) => index));
+	}
+
+	toggleAllItemFromTokenListSelected = () => {
+		let array: number[] = [];
+
+		this.tokenList.map((_, index) => {
+			if (!this.tokenListSelected.includes(index)) {
+				array.push(index);
+			}
+		});
+
+		this.updateTokenListSelected(array);
+	}
+
+	requestRemoveToken = async (removeTokenList: any[]) => {
+		const token = localStorage.getItem(localStorageKeys.user_token);
+
+		if (
+			token === null ||
+			removeTokenList.length === 0
+		) return;
+
+		const requestData = await encryption.encrypt(JSON.stringify({
+			token: token,
+			removeTokenList: removeTokenList
+		}));
+		const axiosInstance = axios.create({ timeout: 10000 });
+
+		await axiosInstance.post('http://localhost:4000/api/user/remove-token', requestData)
+			.then(response => {
+				this.clearItemFromTokenListSelected();
+				this.requestTokenList();
+			})
+			.catch(error => {
+				console.log(error);
+			})
+	}
+
+	requestRemoveSelectedToken = () => {
+		let removeTokenList: any[] = [];
+		this.tokenListSelected.map((index, _) => {
+			removeTokenList.push((this.tokenList[index] as any).id);
+		});
+
+		this.requestRemoveToken(removeTokenList);
+	}
+
+	requestRemoveAllToken = () => {
+		let removeTokenList: any[] = [];
+		this.tokenList.map((token, _) => {
+			removeTokenList.push((token as any).id);
+		});
+
+		this.requestRemoveToken(removeTokenList);
+	}
+
 	deviceList = [];
 	deviceListSelected: number[] = [];
 
