@@ -214,6 +214,90 @@ class Profile {
 				console.log(error);
 			})
 	}
+
+	updateDeviceListSelected = (list: number[]) => {
+		this.deviceListSelected = list;
+	}
+
+	addItemIntoDeviceListSelected = (index: number) => {
+		this.deviceListSelected.push(index);
+		this.updateDeviceListSelected(deepCopy(this.deviceListSelected));
+	}
+
+	removeItemFromDeviceListSelected = (index: number) => {
+		this.deviceListSelected.splice(this.deviceListSelected.indexOf(index), 1);
+		this.updateDeviceListSelected(deepCopy(this.deviceListSelected));
+	}
+
+	toggleItemFromDeviceListSelected = (index: number) => {
+		if (this.deviceListSelected.includes(index)) {
+			this.removeItemFromDeviceListSelected(index);
+		} else {
+			this.addItemIntoDeviceListSelected(index);
+		}
+	}
+
+	clearItemFromDeviceListSelected = () => {
+		this.updateDeviceListSelected([]);
+	}
+
+	selectAllItemFromDeviceList = () => {
+		this.updateDeviceListSelected(Array.from({ length: this.deviceList.length }, (_, index) => index));
+	}
+
+	toggleAllItemFromDeviceListSelected = () => {
+		let array: number[] = [];
+
+		this.deviceList.map((_, index) => {
+			if (!this.deviceListSelected.includes(index)) {
+				array.push(index);
+			}
+		});
+
+		this.updateDeviceListSelected(array);
+	}
+
+	requestRemoveDevice = async (removeDeviceList: any[]) => {
+		const token = localStorage.getItem(localStorageKeys.user_token);
+
+		if (
+			token === null ||
+			removeDeviceList.length === 0
+		) return;
+
+		const requestData = await encryption.encrypt(JSON.stringify({
+			token: token,
+			removeDeviceList: removeDeviceList
+		}));
+		const axiosInstance = axios.create({ timeout: 10000 });
+
+		await axiosInstance.post('http://localhost:4000/api/user/remove-device', requestData)
+			.then(response => {
+				this.clearItemFromDeviceListSelected();
+				this.requestDeviceList();
+			})
+			.catch(error => {
+				console.log(error);
+			})
+	}
+
+	requestRemoveSelectedDevice = () => {
+		let removeDeviceList: any[] = [];
+		this.deviceListSelected.map((index, _) => {
+			removeDeviceList.push((this.deviceList[index] as any).id);
+		});
+
+		this.requestRemoveDevice(removeDeviceList);
+	}
+
+	requestRemoveAllDevice = () => {
+		let removeDeviceList: any[] = [];
+		this.deviceList.map((device, _) => {
+			removeDeviceList.push((device as any).id);
+		});
+
+		this.requestRemoveDevice(removeDeviceList);
+	}
 }
 
 export default new Profile();
