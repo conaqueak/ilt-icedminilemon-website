@@ -343,6 +343,21 @@ class Authentication {
 
 		NotificationStore.deleteNotification(notificationSubmitting.id);
 	}
+
+	loginEmailAddressField: string = ''; // 认证窗口中登录模式下的账号栏位。
+	loginEmailAddressFieldError: boolean = false; // 认证窗口中登录模式下的账号栏位是否发生错误。
+
+	loginPasswordField: string = ''; // 认证窗口中登录模式下的密码栏位。
+	loginPasswordFieldShow: boolean = false;  // 认证窗口中登录模式下的密码栏位是否显示明文内容。
+	loginPasswordFieldError: boolean = false; // 认证窗口中登录模式下的密码栏位是否发生错误。
+
+	loginEmailVerificationField: string = '';
+	loginEmailVerificationFieldError: boolean = false;
+	loginEmailVerificationCodeResendButtonDisabled: boolean = false; // 认证窗口中登录模式下的发送电子邮箱验证码按钮是否禁用。
+	loginEmailVerificationCodeResendButtonText: string = '申请发送验证码'; // 认证窗口中登录模式下的发送电子邮箱验证码按钮文字。
+	loginEmailVerificationCodeResendButtonTimer: any; // 认证窗口中登录模式下的发送电子邮箱验证码按钮可用性计时器。
+
+	loginMessage: string = '';  // 认证窗口中登录模式下的提示信息。
 }
 
 export default new Authentication();
