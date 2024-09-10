@@ -580,6 +580,24 @@ class Authentication {
 
 		NotificationStore.deleteNotification(notificationSubmitting.id);
 	}
+
+	resetEmailAddressField: string = ''; // 认证窗口中重置模式下的电子邮箱地址栏位内容。
+	resetEmailAddressFieldError: boolean = false; // 认证窗口中重置模式下的电子邮箱地址栏位是否发生错误。
+	resetEmailAddressFieldMessage: string = ''; // 认证窗口中重置模式下的电子邮箱地址栏位提示信息内容。
+
+	resetPasswordField: string = ''; // 认证窗口中重置模式下的密码栏位内容。
+	resetPasswordFieldShow: boolean = false; // 认证窗口中重置模式下的密码栏位是否明文显示。
+	resetRepeatPasswordField: string = ''; // 认证窗口中重置模式下的再次确认密码栏位内容。
+	resetRepeatPasswordFieldShow: boolean = false; // 认证窗口中重置模式下的再次确认密码栏位是否明文显示。
+	resetRepeatPasswordFieldError: boolean = false; // 认证窗口中重置模式下的再次确认密码栏位是否发生错误。
+	resetRepeatPasswordFieldMessage: string = ''; // 认证窗口中重置模式下的再次确认密码栏位提示信息内容。
+
+	resetEmailVerificationField: string = ''; // 认证窗口中重置模式下的电子邮箱验证码栏位内容。
+	resetEmailVerificationFieldError: boolean = false; // 认证窗口中重置模式下的电子邮箱验证码栏位是否发生错误。
+	resetEmailVerificationFieldMessage: string = ''; // 认证窗口中重置模式下的电子邮箱验证码栏位提示信息内容。
+	resetEmailVerificationCodeResendButtonDisabled: boolean = false; // 认证窗口中重置模式下的发送电子邮箱验证码按钮是否禁用。
+	resetEmailVerificationCodeResendButtonText: string = '申请发送验证码'; // 认证窗口中重置模式下的发送电子邮箱验证码按钮文字。
+	resetEmailVerificationCodeResendButtonTimer: any; // 认证窗口中重置模式下的发送电子邮箱验证码按钮可用性计时器。
 }
 
 export default new Authentication();
