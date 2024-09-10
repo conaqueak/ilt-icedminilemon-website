@@ -358,6 +358,228 @@ class Authentication {
 	loginEmailVerificationCodeResendButtonTimer: any; // 认证窗口中登录模式下的发送电子邮箱验证码按钮可用性计时器。
 
 	loginMessage: string = '';  // 认证窗口中登录模式下的提示信息。
+
+	bindLoginEmailAddressField = (event: any) => {
+		this.loginEmailAddressField = event.target.value;
+	}
+
+	updateLoginEmailAddressFieldError = (value: boolean) => {
+		this.loginEmailAddressFieldError = value;
+	}
+
+	checkLoginEmailAddressField = () => {
+		// 检查是否为空
+		if (this.loginEmailAddressField.length === 0) return false;
+
+		// 检查格式是否正确
+		// const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+		// if (!pattern.test(this.loginEmailAddressField)) return false;
+
+		return true;
+	}
+
+	onChangeLoginEmailAddressField = () => {
+		return this.checkLoginEmailAddressField() ? this.updateLoginEmailAddressFieldError(false) : null;
+	}
+
+	bindLoginPasswordField = (event: any) => {
+		this.loginPasswordField = event.target.value;
+	}
+
+	updateLoginPasswordFieldShow = (value: boolean) => {
+		this.loginPasswordFieldShow = value;
+	}
+
+	updateLoginPasswordFieldError = (value: boolean) => {
+		this.loginPasswordFieldError = value;
+	}
+
+	checkLoginPasswordField = () => {
+		// 检查是否为空
+		if (this.loginPasswordField.length === 0) return false;
+
+		return true;
+	}
+
+	onChangeLoginPasswordField = () => {
+		return this.checkLoginPasswordField() ? this.updateLoginPasswordFieldError(false) : null;
+	}
+
+	bindLoginEmailVerificationField = (event: any) => {
+		this.loginEmailVerificationField = event.target.value;
+	}
+
+	updateLoginEmailVerificationFieldError = (value: boolean) => {
+		this.loginEmailVerificationFieldError = value;
+	}
+
+	updateLoginEmailVerificationCodeResendButtonDisabled = (boolean: boolean) => {
+		this.loginEmailVerificationCodeResendButtonDisabled = boolean;
+	}
+
+	updateLoginEmailVerificationCodeResendButtonText = (value: string) => {
+		this.loginEmailVerificationCodeResendButtonText = value;
+	}
+
+	updateLoginEmailVerificationCodeResendButtonTimer = (sendable: number, expire: number) => {
+		this.loginEmailVerificationCodeResendButtonTimer = setInterval(() => {
+			const timestampMs = Math.min(sendable, expire);
+			const timeRemainS = Math.ceil((timestampMs - new Date().valueOf()) / 1000)
+
+			this.updateLoginEmailVerificationCodeResendButtonText(`${timeRemainS}秒后可再次申请发送验证码`);
+			this.updateLoginEmailVerificationCodeResendButtonDisabled(true);
+
+			if (timeRemainS < 0) {
+				this.updateLoginEmailVerificationCodeResendButtonText('申请发送验证码');
+				this.updateLoginEmailVerificationCodeResendButtonDisabled(false);
+				clearInterval(this.loginEmailVerificationCodeResendButtonTimer);
+			}
+		}, 1000);
+	}
+
+	updateLoginMessage = (value: string) => {
+		this.loginMessage = value;
+	}
+
+	updateAuthenticationModeAndPhaseToLogin2 = () => {
+		this.requestLoginEmailVerificationCode();
+
+		this.updateAuthenticationModeAndPhase('login', 2);
+	}
+
+	resetLoginError = () => {
+		this.updateLoginMessage('');
+		this.updateLoginEmailAddressFieldError(false);
+		this.updateLoginPasswordFieldError(false);
+		this.updateLoginEmailAddressFieldError(false);
+	}
+
+	requestLoginEmailVerificationCode = async () => {
+		if (this.loginEmailVerificationCodeResendButtonDisabled) return;
+
+		this.updateLoginEmailVerificationCodeResendButtonDisabled(true);
+		this.updateLoginEmailVerificationCodeResendButtonText('正在申请发送验证码');
+
+		const requestData = await encryption.encrypt(JSON.stringify({
+			email: this.loginEmailAddressField,
+			password: this.loginPasswordField
+		}));
+		const axiosInstance = axios.create({
+			timeout: 10000
+		});
+
+		await axiosInstance.post('http://localhost:4000/api/auth/create-login-ver-code', requestData)
+			.then(response => {
+				if (response.data.status === 'SUCCESS') {
+					this.updateLoginMessage('');
+					this.updateLoginEmailVerificationFieldError(false);
+					this.updateLoginEmailVerificationCodeResendButtonTimer(response.data.sendable, response.data.expire);
+				}
+			})
+			.catch(error => {
+				console.error('Error:', error);
+				if (error.response.data.status === 'FAIL') {
+					this.updateLoginMessage(error.response.data.message);
+					this.updateLoginEmailVerificationFieldError(true);
+					this.updateLoginEmailVerificationCodeResendButtonTimer(error.response.data.sendable, error.response.data.expire);
+				} else if (error.response.data.status === 'ERROR') {
+					this.updateLoginMessage(error.response.data.message);
+					this.updateLoginEmailVerificationFieldError(true);
+				}
+			});
+	}
+
+	// 登录检查
+	login = async () => {
+		// 重置提示信息
+		this.resetLoginError();
+
+		// 检查是否有留空的栏位
+		if (
+			this.loginEmailAddressField.length === 0 ||
+			this.loginPasswordField.length === 0
+		) {
+			// 对留空的栏位设置错误状态
+			if (this.loginEmailAddressField.length === 0) this.updateLoginEmailAddressFieldError(true);
+			if (this.loginPasswordField.length === 0) this.updateLoginPasswordFieldError(true);
+			// 中断函数，并更新提示信息
+			this.updateLoginMessage('请完整提供登录所需的信息');
+			return;
+		}
+
+		// 检查电子邮箱地址是否合规
+		if (
+			!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.loginEmailAddressField) ||
+			this.loginEmailAddressField.length > 50
+		) {
+			this.updateLoginEmailAddressFieldError(true);
+			this.updateLoginMessage('电子邮箱地址不合规');
+			return;
+		}
+
+		// 检查认证密码是否合规
+		if (
+			!/^[0-9a-zA-Z\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]*$/.test(this.loginPasswordField) ||
+			this.loginPasswordField.length < 5 ||
+			this.loginPasswordField.length > 50
+		) {
+			this.updateLoginPasswordFieldError(true);
+			this.updateLoginMessage('认证密码不合规');
+			return;
+		}
+
+		const notificationSubmitting = NotificationStore.createNotification('TopCenter', '正在提交登录申请中', '_loading');
+
+		const requestData = await encryption.encrypt(JSON.stringify({
+			email: this.loginEmailAddressField,
+			password: this.loginPasswordField,
+			device: localStorage.getItem(localStorageKeys.device_id),
+			verificationCode: this.loginEmailVerificationField
+		}));
+		const axiosInstance = axios.create({
+			timeout: 10000
+		});
+
+		await axiosInstance.post('http://localhost:4000/api/auth/login', requestData)
+			.then(async response => {
+				console.log('Response:', response.data);
+				const responseData = JSON.parse(await encryption.decrypt(response.data.encryptedData, response.data.encryptedSymKey));
+				console.log('Decrypted:', responseData);
+				if (responseData.status === 'HOLD' && !(this.authenticationMode === 'login' && this.authenticationPhase === 2)) {
+					this.updateAuthenticationModeAndPhaseToLogin2();
+				} else if (responseData.status === 'SUCCESS') {
+					localStorage.setItem(localStorageKeys.device_id, responseData.device);
+					localStorage.setItem(localStorageKeys.user_token, responseData.token);
+					profileSync();
+					this.updateIsAuthenticationDialogueOpen(false);
+					NotificationStore.createNotification('TopCenter', '登录成功', 'imlui-iconfont-check-circle-fill', 'green', false, 3000);
+				}
+			})
+			.catch(error => {
+				console.error('Error:', error);
+				const verificationCodeErrorStatusSet = [
+					'REJECT-VER_CODE_NOT_FOUND',
+					'REJECT-VER_CODE_EXPIRED',
+					'REJECT-VER_CODE_NOT_MATCH',
+					'REJECT-VER_CODE_NO_CHANCE',
+				]
+				if (error.code === 'ECONNABORTED') {
+					NotificationStore.createNotification('TopCenter', '登录请求超时（请检查您的网络连接）', 'imlui-iconfont-x-circle-fill', 'red', false, 3000);
+				} if (error.code === 'ERR_NETWORK') {
+					NotificationStore.createNotification('TopCenter', '凍小檸服务器似乎已离线', 'imlui-iconfont-x-circle-fill', 'red', false, 3000);
+				} else if (error.response.data.status in verificationCodeErrorStatusSet) {
+					this.updateLoginEmailVerificationFieldError(true);
+					this.updateLoginMessage(error.response.data.message);
+				} else if (error.response.data.status === 'FAIL') {
+					this.updateLoginEmailAddressFieldError(true);
+					this.updateLoginPasswordFieldError(true);
+					this.updateLoginMessage(error.response.data.message);
+					NotificationStore.createNotification('TopCenter', '登录失败', 'imlui-iconfont-x-circle-fill', 'red', false, 3000);
+				}
+			});
+
+		NotificationStore.deleteNotification(notificationSubmitting.id);
+	}
 }
 
 export default new Authentication();
