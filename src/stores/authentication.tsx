@@ -598,6 +598,259 @@ class Authentication {
 	resetEmailVerificationCodeResendButtonDisabled: boolean = false; // 认证窗口中重置模式下的发送电子邮箱验证码按钮是否禁用。
 	resetEmailVerificationCodeResendButtonText: string = '申请发送验证码'; // 认证窗口中重置模式下的发送电子邮箱验证码按钮文字。
 	resetEmailVerificationCodeResendButtonTimer: any; // 认证窗口中重置模式下的发送电子邮箱验证码按钮可用性计时器。
+
+	bindResetEmailAddressField = (event: any) => {
+		this.resetEmailAddressField = event.target.value;
+	}
+
+	updateResetEmailAddressFieldError = (boolean: boolean) => {
+		this.resetEmailAddressFieldError = boolean;
+	}
+
+	updateResetEmailAddressFieldMessage = (value: string) => {
+		this.resetEmailAddressFieldMessage = value;
+	}
+
+	bindResetPasswordField = (event: any) => {
+		this.resetPasswordField = event.target.value;
+	}
+
+	updateResetPasswordFieldShow = (value: boolean) => {
+		this.resetPasswordFieldShow = value;
+	}
+
+	bindResetRepeatPasswordField = (event: any) => {
+		this.resetRepeatPasswordField = event.target.value;
+	}
+
+	updateResetRepeatPasswordFieldShow = (value: boolean) => {
+		this.resetRepeatPasswordFieldShow = value;
+	}
+
+	updateResetRepeatPasswordFieldError = (boolean: boolean) => {
+		this.resetRepeatPasswordFieldError = boolean;
+	}
+
+	updateResetRepeatPasswordFieldMessage = (value: string) => {
+		this.resetRepeatPasswordFieldMessage = value;
+	}
+
+	bindResetEmailVerificationField = (event: any) => {
+		this.resetEmailVerificationField = event.target.value.toUpperCase();
+		event.target.value = this.resetEmailVerificationField;
+	}
+
+	updateResetEmailVerificationFieldError = (boolean: boolean) => {
+		this.resetEmailVerificationFieldError = boolean;
+	}
+
+	updateResetEmailVerificationFieldMessage = (value: string) => {
+		this.resetEmailVerificationFieldMessage = value;
+	}
+
+	updateResetEmailVerificationCodeResendButtonDisabled = (boolean: boolean) => {
+		this.resetEmailVerificationCodeResendButtonDisabled = boolean;
+	}
+
+	updateResetEmailVerificationCodeResendButtonText = (value: string) => {
+		this.resetEmailVerificationCodeResendButtonText = value;
+	}
+
+	updateResetEmailVerificationCodeResendButtonTimer = (sendable: number, expire: number) => {
+		this.resetEmailVerificationCodeResendButtonTimer = setInterval(() => {
+			const timestampMs = Math.min(sendable, expire);
+			const timeRemainS = Math.ceil((timestampMs - new Date().valueOf()) / 1000)
+
+			this.updateResetEmailVerificationCodeResendButtonText(`${timeRemainS}秒后可再次申请发送验证码`);
+			this.updateResetEmailVerificationCodeResendButtonDisabled(true);
+
+			if (timeRemainS < 0) {
+				this.updateResetEmailVerificationCodeResendButtonText('申请发送验证码');
+				this.updateResetEmailVerificationCodeResendButtonDisabled(false);
+				clearInterval(this.resetEmailVerificationCodeResendButtonTimer);
+			}
+		}, 1000);
+	}
+
+	resetReset1Error = () => {
+		this.resetEmailAddressFieldMessage = '';
+		this.updateResetEmailAddressFieldError(false);
+	}
+
+	updateAuthenticationModeAndPhaseToReset2 = async () => {
+		if (this.resetEmailAddressField.length === 0) {
+			this.resetEmailAddressFieldMessage = '请提供与您凍小檸账号绑定的电子邮箱地址。';
+			this.updateResetEmailAddressFieldError(true);
+			return;
+		} else if (
+			this.resetEmailAddressField.length > 50 ||
+			!/^((?!.*\.\.)[^.][a-zA-Z0-9._%+-]+[^.])@[^.]+(\.[^.]+)+$/.test(this.resetEmailAddressField)
+		) {
+			this.resetEmailAddressFieldMessage = '您提供的电子邮箱地址不符合规范。';
+			this.updateResetEmailAddressFieldError(true);
+			return;
+		}
+
+		const notificationChecking = NotificationStore.createNotification('TopCenter', '正在检查电子邮箱是否已被绑定', '_loading');
+
+		const data = {
+			email: this.resetEmailAddressField
+		};
+		const axiosInstance = axios.create({
+			timeout: 10000
+		});
+
+		let functionInterrupter = false;
+
+		await axiosInstance.post('http://localhost:4000/api/auth/check-email-exist', data)
+			.then(response => {
+				if (response.data.status === 'SUCCESS') {
+					if (response.data.existence === false) {
+						this.updateResetEmailAddressFieldMessage('您提供的电子邮箱未与任何账号绑定');
+						this.updateResetEmailAddressFieldError(true);
+						functionInterrupter = true;
+					} else {
+						NotificationStore.createNotification('TopCenter', '电子邮箱绑定检查通过', 'imlui-iconfont-check-circle-fill', 'green', false, 3000);
+					}
+				}
+			})
+			.catch(error => {
+				console.error('Error:', error);
+				if (error.code === 'ECONNABORTED') {
+					NotificationStore.createNotification('TopCenter', '电子邮箱绑定检查失败', 'imlui-iconfont-check-circle-fill', 'red', false, 3000);
+				} else if (error.response.data && error.response.data.status === 'ERROR') {
+					this.updateResetEmailAddressFieldMessage(error.response.data.message);
+					this.updateResetEmailAddressFieldError(true);
+				}
+				functionInterrupter = true;
+			});
+
+		NotificationStore.deleteNotification(notificationChecking.id);
+
+		if (functionInterrupter) return;
+
+		this.updateAuthenticationModeAndPhase('reset', 2);
+	}
+
+	resetReset2Error = () => {
+		this.resetRepeatPasswordFieldMessage = '';
+		this.updateResetRepeatPasswordFieldError(false);
+	}
+
+	updateAuthenticationModeAndPhaseToReset3 = () => {
+		if (this.resetPasswordField.length === 0) {
+			this.resetRepeatPasswordFieldMessage = '请提供新的用于认证身份的密码。';
+			this.updateResetRepeatPasswordFieldError(true);
+			return;
+		} else if (this.resetPasswordField.length < 5) {
+			this.resetRepeatPasswordFieldMessage = '您提供的密码过短。';
+			this.updateResetRepeatPasswordFieldError(true);
+			return;
+		} else if (this.resetPasswordField.length > 50) {
+			this.resetRepeatPasswordFieldMessage = '您提供的密码过长。';
+			this.updateResetRepeatPasswordFieldError(true);
+			return;
+		} else if (!/^[0-9a-zA-Z\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]*$/.test(this.resetPasswordField)) {
+			this.resetRepeatPasswordFieldMessage = '您提供的密码不符合规范。';
+			this.updateResetRepeatPasswordFieldError(true);
+			return;
+		} else if (this.resetPasswordField !== this.resetRepeatPasswordField) {
+			this.resetRepeatPasswordFieldMessage = '您提供的两次密码不一致。';
+			this.updateResetRepeatPasswordFieldError(true);
+			return;
+		}
+
+		this.requestResetEmailVerificationCode();
+
+		this.updateAuthenticationModeAndPhase('reset', 3);
+	}
+
+	resetReset3Error = () => {
+		this.resetEmailVerificationFieldMessage = '';
+		this.updateResetEmailVerificationFieldError(false);
+	}
+
+	requestResetEmailVerificationCode = async () => {
+		if (this.resetEmailVerificationCodeResendButtonDisabled) return;
+
+		this.updateResetEmailVerificationCodeResendButtonDisabled(true);
+		this.updateResetEmailVerificationCodeResendButtonText('正在申请发送验证码');
+
+		const data = {
+			email: this.resetEmailAddressField
+		};
+
+		await axios.post('http://localhost:4000/api/auth/create-reset-ver-code', data)
+			.then(response => {
+				if (response.data.status === 'SUCCESS') {
+					this.updateResetEmailVerificationFieldMessage('');
+					this.updateResetEmailVerificationFieldError(false);
+					this.updateResetEmailVerificationCodeResendButtonTimer(response.data.sendable, response.data.expire);
+				}
+			})
+			.catch(error => {
+				console.error('Error:', error);
+				if (error.response.data.status === 'FAIL') {
+					this.updateResetEmailVerificationFieldMessage(error.response.data.message);
+					this.updateResetEmailVerificationFieldError(true);
+					this.updateResetEmailVerificationCodeResendButtonTimer(error.response.data.sendable, error.response.data.expire);
+				} else if (error.response.data.status === 'ERROR') {
+					this.updateResetEmailVerificationFieldMessage(error.response.data.message);
+					this.updateResetEmailVerificationFieldError(true);
+				}
+			});
+	}
+
+	reset = async () => {
+		if (this.resetEmailVerificationField.length === 0) {
+			this.updateResetEmailVerificationFieldMessage('请提供用于验证归属的电子邮箱验证码。');
+			this.updateResetEmailVerificationFieldError(true);
+			return;
+		}
+
+		const notificationSubmitting = NotificationStore.createNotification('TopCenter', '正在提交重置申请中', '_loading');
+
+		const requestData = await encryption.encrypt(JSON.stringify({
+			email: this.resetEmailAddressField,
+			password: this.resetPasswordField,
+			verificationCode: this.resetEmailVerificationField
+		}));
+		const axiosInstance = axios.create({
+			timeout: 10000
+		});
+
+		await axiosInstance.post('http://localhost:4000/api/auth/reset', requestData)
+			.then(async response => {
+				console.log('Response:', response.data);
+				const responseData = JSON.parse(await encryption.decrypt(response.data.encryptedData, response.data.encryptedSymKey));
+				console.log('Decrypted:', responseData);
+				this.updateAuthenticationModeAndPhase('login', 1);
+				NotificationStore.createNotification('TopCenter', '重置成功', 'imlui-iconfont-check-circle-fill', 'green', false, 3000);
+			})
+			.catch(error => {
+				console.error('Error:', error);
+				const verificationCodeErrorStatusSet = [
+					'REJECT-VER_CODE_NOT_FOUND',
+					'REJECT-VER_CODE_EXPIRED',
+					'REJECT-VER_CODE_NOT_MATCH',
+					'REJECT-VER_CODE_NO_CHANCE',
+				]
+				if (error.code === 'ECONNABORTED') {
+					NotificationStore.createNotification('TopCenter', '重置请求超时（请检查您的网络连接）', 'imlui-iconfont-x-circle-fill', 'red', false, 3000);
+				} if (error.code === 'ERR_NETWORK') {
+					NotificationStore.createNotification('TopCenter', '凍小檸服务器似乎已离线', 'imlui-iconfont-x-circle-fill', 'red', false, 3000);
+				} else if (
+					error.response.data.status in verificationCodeErrorStatusSet ||
+					error.response.data.status === 'FAIL'
+				) {
+					this.updateResetEmailVerificationFieldError(true);
+					this.updateResetEmailVerificationFieldMessage(error.response.data.message);
+					NotificationStore.createNotification('TopCenter', '重置失败', 'imlui-iconfont-x-circle-fill', 'red', false, 3000);
+				}
+			});
+
+		NotificationStore.deleteNotification(notificationSubmitting.id);
+	}
 }
 
 export default new Authentication();
