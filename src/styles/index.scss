@@ -1,0 +1,201 @@
+@font-face {
+	font-family: "SF Pro Display (IML Provided)";
+	src: url('http://localhost:3000/assets/fonts/SF Pro Display Regular.otf');
+}
+
+@font-face {
+	font-family: "PingFang SC (IML Provided)";
+	src: url('http://localhost:3000/assets/fonts/PingFang SC Regular.ttf');
+}
+
+:root {
+	--universal-container-padding: 30px;
+	--universal-container-max-width: 1300px;
+	--universal-container-min-width: calc(var(--universal-screen-min-width) - 2 * var(--universal-container-padding));
+	--universal-screen-min-width: 375px;
+
+	--large-screen-max-width: 1300px;
+	--medium-screen-max-width: 1100px;
+	--small-screen-max-width: 800px;
+
+	--navigation-menu-height: 5rem;
+	--navigation-menu-padding: 1rem;
+	--navigation-notice-height: 2.5rem;
+	--navigation-notice-margin: .5rem;
+
+	--navigation-index: 90;
+	--the-toppest-index: 99;
+	--mask-index: 100;
+
+	--icedminilemon-theme-color: #ffae00;
+	--icedminilemon-theme-color-deep: #ff9900;
+	--icedminilemon-theme-color-shallow: #ffc400;
+
+	--ffxiv-color-endwalker: #bd781b;
+	--ffxiv-color-shadowbringers: #5047b0;
+	--ffxiv-color-stormblood: #a4293b;
+	--ffxiv-color-heavensward: #2465ba;
+	--ffxiv-color-arealmreborn: #949494;
+
+	--ffxiv-market-board-price-comparer-board-width: 1220px;
+
+	--box-shadow-for-dialogue: 0 20px 30px 10px rgba(0, 0, 0, .1);
+	--box-shadow-size-1: 5px 1px rgba(0, 0, 0, .1);
+	--box-shadow-size-2: 15px 5px rgba(0, 0, 0, .1);
+	--box-shadow-size-3: 30px 15px rgba(0, 0, 0, .1);
+
+	color-scheme: light dark;
+
+
+	--text-color-black: #303030;
+	--text-color-white: #F5F5F5;
+	--text-color-gray: #5F6368;
+	--background-color-white: #FDFDFD;
+	--background-color-black: #252525;
+
+	// 主题颜色样式
+	--color-theme-1: #FFF0D0;
+	--color-theme-2: #FFE09F;
+	--color-theme-3: #FFD57C; // 停用色
+	--color-theme-4: #FFBA00; // 悬浮色
+	--color-theme-5: #FFAE00; // 基准色
+	--color-theme-6: #FF9900; // 按下色
+	--color-theme-7: #C46200;
+
+	// 绿色颜色样式
+	--color-green-1: #E3F9E9;
+	--color-green-2: #C6F3D7;
+	--color-green-3: #92DAB2; // 停用色
+	--color-green-4: #56C08D; // 悬浮色
+	--color-green-5: #2BA471; // 基准色
+	--color-green-6: #008858; // 按下色
+	--color-green-7: #006844;
+
+	// 红色颜色样式
+	--color-red-1: #FFF0ED;
+	--color-red-2: #FFD8D2;
+	--color-red-3: #FCACA2; // 停用色
+	--color-red-4: #FC594D; // 悬浮色
+	--color-red-5: #D42D25; // 基准色
+	--color-red-6: #A91B13; // 按下色
+	--color-red-7: #840C06;
+
+	// 灰度颜色样式
+	--color-gray-1: #F3F3F3;
+	--color-gray-2: #EEEEEE; // 停用色
+	--color-gray-3: #E7E7E7; // 基准色 & 分割线色
+	--color-gray-4: #DCDCDC; // 悬浮色 & 边框色
+	--color-gray-5: #C5C5C5;
+	--color-gray-6: #A6A6A6; // 按下色
+	--color-gray-7: #8B8B8B;
+	--color-gray-8: #777777;
+	--color-gray-9: #5E5E5E;
+	--color-gray-10: #4B4B4B;
+	--color-gray-11: #383838;
+	--color-gray-12: #2C2C2C;
+	--color-gray-13: #242424;
+	--color-gray-14: #181818;
+
+	// 黑白颜色样式
+	--color-white: #FFFFFF;
+	--color-black: #000000;
+}
+
+::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+
+::-webkit-scrollbar-track {
+	background-color: var(--color-gray-1);
+}
+
+::-webkit-scrollbar-corner {
+	background-color: var(--color-gray-1);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--color-gray-5);
+	border: 2px solid var(--color-gray-1);
+	border-radius: 15px;
+	cursor: pointer;
+
+	&:hover {
+		background: var(--color-gray-6);
+		opacity: 1;
+	}
+}
+
+* {
+	padding: 0;
+	margin: 0;
+	border: 0;
+	box-sizing: border-box;
+	user-select: none;
+	font-family: "SF Pro Display", "SF Pro Display (IML Provided)", "PingFang SC", "PingFang SC (IML Provided)", "Microsoft YaHei";
+	font-size: 14px;
+	font-weight: 400;
+	color: var(--text-color-black);
+}
+
+body {
+	&.cursor-ew-resize {
+		cursor: ew-resize !important;
+	}
+}
+
+a {
+	text-decoration: none;
+}
+
+ul {
+	list-style: none;
+}
+
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+#root {
+	position: relative;
+	height: 100vh;
+}
+
+.app {
+	position: relative;
+}
+
+.in-view-enter-effect-object {
+	transition: opacity .5s ease-in-out, transform .5s ease-in-out;
+}
+
+.wait-to-enter {
+	opacity: 0;
+	transform: translateY(50px);
+}
+
+#icedminilemon-mask {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+	z-index: 9999;
+
+	&.cursor-ew-resize {
+		cursor: ew-resize;
+	}
+
+	&.cursor-ns-resize {
+		cursor: ns-resize;
+	}
+
+	&.cursor-nw-resize {
+		cursor: nw-resize;
+	}
+
+	&.cursor-ne-resize {
+		cursor: ne-resize;
+	}
+}
