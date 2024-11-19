@@ -1,0 +1,35 @@
+a.imlui-link {
+	position: relative;
+	white-space: nowrap;
+
+	&::before {
+		content: "";
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		border-bottom: 1px solid rgba(0, 0, 0, 0.8);
+		transition:
+			border-bottom-color 50ms,
+			border-bottom 50ms;
+	}
+
+	&:hover::before {
+		border-bottom: 2px solid rgba(0, 0, 0, 0.8);
+	}
+
+	&::after {
+		content: "";
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		border-bottom: 2px solid #ff9900;
+		transform: scaleX(0);
+		transition: transform 200ms;
+	}
+
+	&:hover::after {
+		transform: scaleX(1);
+	}
+}
