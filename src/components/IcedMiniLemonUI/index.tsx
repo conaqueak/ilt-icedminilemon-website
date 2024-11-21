@@ -1,3 +1,4 @@
 // 此文件仅用于集中导出 IcedMiniLemonUI 的所有组件。
 
 export * as Button from './Button/index';
+export * as TextInput from './TextInput/index';
