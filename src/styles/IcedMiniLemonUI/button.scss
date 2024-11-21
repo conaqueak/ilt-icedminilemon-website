@@ -1,0 +1,515 @@
+.imlui-button {
+	position: relative;
+	overflow: hidden;
+	outline: none;
+	cursor: pointer;
+	transition: all .1s;
+
+	* {
+		font-size: 14px;
+		line-height: 18px;
+	}
+
+	&:disabled {
+		cursor: no-drop;
+	}
+
+	// 类型样式type（标准款式standard、描边款式outline、气泡款式bubble、空气款式air）
+	// 色彩样式color（主题色系theme、灰度色系gray、绿色色系green、红色色系red）
+	&.type-standard {
+		&.color-theme {
+			background: var(--color-theme-5);
+
+			* {
+				color: var(--text-color-white);
+			}
+
+			&:hover {
+				background: var(--color-theme-4);
+			}
+
+			&:active {
+				background: var(--color-theme-6);
+			}
+
+			&:disabled {
+				background: var(--color-theme-3);
+			}
+		}
+
+		&.color-gray {
+			background: var(--color-gray-3);
+
+			* {
+				color: var(--text-color-black);
+			}
+
+			&:hover {
+				background: var(--color-gray-4);
+			}
+
+			&:active {
+				background: var(--color-gray-6);
+			}
+
+			&:disabled {
+				background: var(--color-gray-2);
+
+				* {
+					color: var(--text-color-gray);
+				}
+			}
+		}
+
+		&.color-green {
+			background: var(--color-green-5);
+
+			* {
+				color: var(--text-color-white);
+			}
+
+			&:hover {
+				background: var(--color-green-4);
+			}
+
+			&:active {
+				background: var(--color-green-6);
+			}
+
+			&:disabled {
+				background: var(--color-green-3);
+			}
+		}
+
+		&.color-red {
+			background: var(--color-red-5);
+
+			* {
+				color: var(--text-color-white);
+			}
+
+			&:hover {
+				background: var(--color-red-4);
+			}
+
+			&:active {
+				background: var(--color-red-6);
+			}
+
+			&:disabled {
+				background: var(--color-red-3);
+			}
+		}
+	}
+
+	&.type-outline {
+		background: var(--color-white);
+		border-width: 2px;
+		border-style: solid;
+
+		&:hover {
+			background: var(--color-gray-1);
+		}
+
+		&:active {
+			background: var(--color-gray-2);
+		}
+
+		&:disabled {
+			background: var(--color-white);
+		}
+
+		&.color-theme {
+			border-color: var(--color-theme-5);
+
+			* {
+				color: var(--color-theme-5);
+			}
+
+			&:hover {
+				border-color: var(--color-theme-4);
+
+				* {
+					color: var(--color-theme-4);
+				}
+			}
+
+			&:active {
+				border-color: var(--color-theme-6);
+
+				* {
+					color: var(--color-theme-6);
+				}
+			}
+
+			&:disabled {
+				border-color: var(--color-theme-3);
+
+				* {
+					color: var(--color-theme-3);
+				}
+			}
+		}
+
+		&.color-gray {
+			border-color: var(--color-gray-10);
+
+			* {
+				color: var(--color-gray-10);
+			}
+
+			&:hover {
+				border-color: var(--color-gray-11);
+
+				* {
+					color: var(--color-gray-11);
+				}
+			}
+
+			&:active {
+				border-color: var(--color-gray-12);
+
+				* {
+					color: var(--color-gray-12);
+				}
+			}
+
+			&:disabled {
+				border-color: var(--color-gray-5);
+
+				* {
+					color: var(--color-gray-5);
+				}
+			}
+		}
+
+		&.color-green {
+			border-color: var(--color-green-5);
+
+			* {
+				color: var(--color-green-5);
+			}
+
+			&:hover {
+				border-color: var(--color-green-4);
+
+				* {
+					color: var(--color-green-4);
+				}
+			}
+
+			&:active {
+				border-color: var(--color-green-6);
+
+				* {
+					color: var(--color-green-6);
+				}
+			}
+
+			&:disabled {
+				border-color: var(--color-green-3);
+
+				* {
+					color: var(--color-green-3);
+				}
+			}
+		}
+
+		&.color-red {
+			border-color: var(--color-red-5);
+
+			* {
+				color: var(--color-red-5);
+			}
+
+			&:hover {
+				border-color: var(--color-red-4);
+
+				* {
+					color: var(--color-red-4);
+				}
+			}
+
+			&:active {
+				border-color: var(--color-red-6);
+
+				* {
+					color: var(--color-red-6);
+				}
+			}
+
+			&:disabled {
+				border-color: var(--color-red-3);
+
+				* {
+					color: var(--color-red-3);
+				}
+			}
+		}
+	}
+
+	&.type-bubble {
+		background: transparent;
+		border-width: 2px;
+		border-style: solid;
+
+		&.color-theme {
+			border-color: var(--color-theme-5);
+
+			* {
+				color: var(--color-theme-5);
+			}
+
+			&:hover,
+			&:active {
+				* {
+					color: var(--text-color-white);
+				}
+			}
+
+			&:hover {
+				background: var(--color-theme-4);
+				border-color: var(--color-theme-4);
+			}
+
+			&:active {
+				background: var(--color-theme-6);
+				border-color: var(--color-theme-6);
+			}
+
+			&:disabled {
+				background: transparent;
+				border-color: var(--color-theme-3);
+
+				* {
+					color: var(--color-theme-3);
+				}
+			}
+		}
+
+		&.color-gray {
+			border-color: var(--color-white);
+
+			* {
+				color: var(--text-color-white);
+			}
+
+			&:hover,
+			&:active {
+				* {
+					color: var(--text-color-black);
+				}
+			}
+
+			&:hover {
+				background: var(--color-white);
+			}
+
+			&:active {
+				background: var(--color-gray-1);
+				border-color: var(--color-gray-1);
+			}
+
+			&:disabled {
+				background: transparent;
+				border-color: var(--color-white);
+
+				* {
+					color: var(--text-color-white);
+				}
+			}
+		}
+
+		&.color-green {
+			border-color: var(--color-green-5);
+
+			* {
+				color: var(--color-green-5);
+			}
+
+			&:hover,
+			&:active {
+				* {
+					color: var(--text-color-white);
+				}
+			}
+
+			&:hover {
+				background: var(--color-green-4);
+				border-color: var(--color-green-4);
+			}
+
+			&:active {
+				background: var(--color-green-6);
+				border-color: var(--color-green-6);
+			}
+
+			&:disabled {
+				background: transparent;
+				border-color: var(--color-green-3);
+
+				* {
+					color: var(--color-green-3);
+				}
+			}
+		}
+
+		&.color-red {
+			border-color: var(--color-red-5);
+
+			* {
+				color: var(--color-red-5);
+			}
+
+			&:hover,
+			&:active {
+				* {
+					color: var(--text-color-white);
+				}
+			}
+
+			&:hover {
+				background: var(--color-red-4);
+				border-color: var(--color-red-4);
+			}
+
+			&:active {
+				background: var(--color-red-6);
+				border-color: var(--color-red-6);
+			}
+
+			&:disabled {
+				background: transparent;
+				border-color: var(--color-red-3);
+
+				* {
+					color: var(--color-red-3);
+				}
+			}
+		}
+	}
+
+	&.type-air {
+		background: transparent;
+
+		&:hover {
+			background: var(--color-gray-1);
+		}
+
+		&:active {
+			background: var(--color-gray-2);
+		}
+
+		&:disabled {
+			background: transparent;
+		}
+
+		&.color-theme {
+			* {
+				color: var(--color-theme-5);
+			}
+
+			&:disabled {
+				* {
+					color: var(--color-theme-3);
+				}
+			}
+		}
+
+		&.color-gray {
+			* {
+				color: var(--text-color-black);
+			}
+
+			&:disabled {
+				* {
+					color: var(--color-gray-2);
+				}
+			}
+		}
+
+		&.color-green {
+			* {
+				color: var(--color-green-5);
+			}
+
+			&:disabled {
+				* {
+					color: var(--color-green-3);
+				}
+			}
+		}
+
+		&.color-red {
+			* {
+				color: var(--color-red-5);
+			}
+
+			&:disabled {
+				* {
+					color: var(--color-red-3);
+				}
+			}
+		}
+	}
+
+	// 外形样式（标准standard、圆角rounded）
+	&.shape-standard {
+		border-radius: 5px;
+	}
+
+	&.shape-rounded {
+		border-radius: 30px;
+	}
+
+	// 尺寸样式（小small、中medium、大large）
+	&.size-small {
+		padding: 6px 8px;
+
+		&.type-standard,
+		&.type-air {
+			padding: 8px 10px;
+		}
+	}
+
+	&.size-medium {
+		padding: 8px 16px;
+
+		&.type-standard,
+		&.type-air {
+			padding: 10px 18px;
+		}
+	}
+
+	&.size-large {
+		padding: 10px 24px;
+
+		&.type-standard,
+		&.type-air {
+			padding: 12px 26px;
+		}
+	}
+
+	// 宽度设定（限制最小宽度min、应用最大宽度max）
+	&.width-min {
+		min-width: 100px;
+	}
+
+	&.width-max {
+		width: 100%;
+	}
+
+	>div {
+		display: flex;
+		justify-content: center;
+		height: 18px;
+
+		>*:not(:first-child) {
+			margin-left: .5rem;
+		}
+
+		.icon i {
+			font-size: 18px;
+		}
+	}
+}
