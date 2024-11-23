@@ -2,3 +2,4 @@
 
 export * as Button from './Button/index';
 export * as TextInput from './TextInput/index';
+export * as Checkbox from './Checkbox/index';
