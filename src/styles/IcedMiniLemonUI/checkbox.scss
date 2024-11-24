@@ -1,0 +1,20 @@
+.imlui-checkbox {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	cursor: pointer;
+
+	i {
+		font-size: 18px;
+		padding: 10px;
+		border-radius: 50%;
+
+		&:hover {
+			background-color: rgba(0, 0, 0, .05);
+		}
+	}
+
+	span {
+		margin-left: 5px;
+	}
+}
