@@ -1,0 +1,132 @@
+#icedminilemon-notification {
+	>* {
+		position: fixed;
+		transition: all .2s;
+		z-index: 9999;
+	}
+
+	>[class^="top-"]>*:not(:first-child) {
+		margin-top: 1rem;
+	}
+
+	>[class^="bottom-"]>*:not(:last-child) {
+		margin-bottom: 1rem;
+	}
+
+	>.top-left {
+		top: 1rem;
+		left: 1rem;
+	}
+
+	>.top-center {
+		top: 1rem;
+		left: 50%;
+		transform: translateX(-50%);
+	}
+
+	>.top-right {
+		top: 1rem;
+		right: 1rem;
+	}
+
+	>.bottom-left {
+		bottom: 1rem;
+		left: 1rem;
+	}
+
+	>.bottom-center {
+		bottom: 1rem;
+		left: 50%;
+		transform: translateX(-50%);
+	}
+
+	>.bottom-right {
+		bottom: 1rem;
+		right: 1rem;
+	}
+}
+
+.imlui-notification {
+	background: var(--background-color-white);
+	border-radius: 8px;
+	padding: 1rem;
+	box-shadow: 0 3px 8px 2px rgba(0, 0, 0, .1);
+	transition: all .2s;
+
+	* {
+		line-height: 20px;
+	}
+
+	&.enter-from-above {
+		animation: notification-enter-from-above .2s linear forwards;
+	}
+
+	&.leave-to-above {
+		animation: notification-leave-to-above .2s linear forwards;
+	}
+
+	&.enter-from-below {
+		animation: notification-enter-from-below .2s linear forwards;
+	}
+
+	&.leave-to-below {
+		animation: notification-leave-to-below .2s linear forwards;
+	}
+
+	@keyframes notification-enter-from-above {
+		0% {
+			opacity: 0;
+			transform: translateY(-30px);
+		}
+
+		100% {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes notification-leave-to-above {
+		0% {
+			opacity: 1;
+			transform: translateY(0);
+		}
+
+		100% {
+			opacity: 0;
+			transform: translateY(-30px);
+		}
+	}
+
+	@keyframes notification-enter-from-below {
+		0% {
+			opacity: 0;
+			transform: translateY(30px);
+		}
+
+		100% {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes notification-leave-to-below {
+		0% {
+			opacity: 1;
+			transform: translateY(0);
+		}
+
+		100% {
+			opacity: 0;
+			transform: translateY(30px);
+		}
+	}
+
+	>.icon-title-notification {
+		display: flex;
+		align-items: center;
+
+		>*:not(:first-child) {
+			margin-left: .5rem;
+		}
+	}
+}
