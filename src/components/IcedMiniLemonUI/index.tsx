@@ -4,5 +4,6 @@ export * as Button from './Button/index';
 export * as TextInput from './TextInput/index';
 export * as Checkbox from './Checkbox/index';
 export * as Notification from './Notification/index';
+export * as Divider from './Divider/index';
 
 export * as Loading from './Loading/index';
