@@ -1,0 +1,32 @@
+.imlui-divider {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+	&.horizontal {
+		width: 100%;
+	}
+
+	&.vertical {
+		height: 100%;
+	}
+
+	>.divider {
+		flex: 1;
+
+		&.horizontal {
+			width: 100%;
+			border-top: 1px solid var(--color-gray-3);
+		}
+
+		&.vertical {
+			height: 100%;
+			border-left: 1px solid var(--color-gray-3);
+		}
+	}
+
+	>*:not(:first-child) {
+		margin-left: 1rem;
+	}
+}
