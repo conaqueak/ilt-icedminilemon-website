@@ -1,0 +1,71 @@
+.imlui-resize {
+	position: absolute;
+	z-index: 10000;
+
+	&.left-side,
+	&.right-side {
+		width: 10px;
+		height: 100%;
+		cursor: ew-resize;
+	}
+
+	&.left-side {
+		top: 0;
+		left: 0;
+	}
+
+	&.right-side {
+		top: 0;
+		right: 0;
+	}
+
+	&.top-side,
+	&.bottom-side {
+		width: 100%;
+		height: 10px;
+		cursor: ns-resize;
+	}
+
+	&.top-side {
+		top: 0;
+		left: 0;
+	}
+
+	&.bottom-side {
+		bottom: 0;
+		left: 0;
+	}
+
+	&.top-left-corner,
+	&.top-right-corner,
+	&.bottom-left-corner,
+	&.bottom-right-corner {
+		width: 10px;
+		height: 10px;
+		z-index: 10001;
+	}
+
+	&.top-left-corner {
+		top: 0;
+		left: 0;
+		cursor: nw-resize;
+	}
+
+	&.top-right-corner {
+		top: 0;
+		right: 0;
+		cursor: ne-resize;
+	}
+
+	&.bottom-left-corner {
+		bottom: 0;
+		left: 0;
+		cursor: ne-resize;
+	}
+
+	&.bottom-right-corner {
+		bottom: 0;
+		right: 0;
+		cursor: nw-resize;
+	}
+}
