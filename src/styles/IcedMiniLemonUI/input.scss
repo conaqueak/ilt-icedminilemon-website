@@ -1,0 +1,111 @@
+.imlui-input {
+	position: relative;
+	display: flex;
+	height: 40px;
+
+	>*:first-child {
+
+		.imlui-input-border,
+		.imlui-input-border-on-focus {
+			border-top-left-radius: 5px;
+			border-bottom-left-radius: 5px;
+		}
+	}
+
+	>*:last-child {
+
+		.imlui-input-border,
+		.imlui-input-border-on-focus {
+			border-top-right-radius: 5px;
+			border-bottom-right-radius: 5px;
+		}
+	}
+}
+
+.imlui-input-field {
+	position: relative;
+	width: 300px;
+	height: 100%;
+
+	// 以下是没有被选中时的样式
+	input {
+		position: absolute;
+		width: 100%;
+		height: 100%;
+		line-height: 20px;
+		padding: 10px 14px;
+		outline: none;
+	}
+
+	.imlui-input-border {
+		position: absolute;
+		width: 100%;
+		height: 100%;
+		border: 1px solid var(--color-gray-7);
+		pointer-events: none;
+	}
+
+	.imlui-input-border-on-focus {
+		position: absolute;
+		width: 100%;
+		height: 100%;
+		border: 2px solid var(--color-gray-7);
+		opacity: 0;
+		transition: border 50ms, opacity 50ms;
+		pointer-events: none;
+	}
+
+	.imlui-input-placeholder {
+		position: absolute;
+		width: 100%;
+		height: 100%;
+		padding: 10px 14px;
+		opacity: 0;
+		color: var(--color-gray-5);
+		pointer-events: none;
+	}
+
+	.imlui-input-label {
+		position: absolute;
+		top: 10px;
+		left: 14px;
+		background: white;
+		color: var(--color-gray-7);
+		transform-origin: left center;
+		transition: padding 200ms, transform 200ms;
+		pointer-events: none;
+	}
+
+	// 以下是被选中时的样式
+	&.imlui-input-is-on-focus {
+		.imlui-input-border-on-focus {
+			border: 2px solid var(--color-theme-5);
+			opacity: 1;
+		}
+
+		.imlui-input-label {
+			padding: 0 6px;
+			color: var(--color-theme-5);
+			transform: scale(.65) translate3d(-6px, -29px, 0);
+		}
+	}
+
+	// 以下是有内容时的样式
+	&.imlui-input-has-value {
+		.imlui-input-placeholder {
+			opacity: 0;
+		}
+
+		.imlui-input-label {
+			padding: 0 6px;
+			transform: scale(.65) translate3d(-6px, -29px, 0);
+		}
+	}
+
+	// 以下是被选中但没有内容时的样式
+	&.imlui-input-is-on-focus:not(.imlui-input-has-value) {
+		.imlui-input-placeholder {
+			opacity: 1;
+		}
+	}
+}
