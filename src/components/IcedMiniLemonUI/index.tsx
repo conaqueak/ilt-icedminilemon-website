@@ -8,5 +8,6 @@ export * as Divider from './Divider/index';
 export * as Resizer from './Resizer/index';
 export * as Table from './Table/index';
 export * as Input from './Input/index';
+export * as Dialog from './Dialog/index';
 
 export * as Loading from './Loading/index';
