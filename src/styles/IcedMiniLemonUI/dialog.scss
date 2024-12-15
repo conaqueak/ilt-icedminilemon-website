@@ -1,0 +1,106 @@
+.imlui-dialog {
+	position: fixed;
+	display: flex;
+	top: 0;
+	left: 0;
+	justify-content: center;
+	align-items: center;
+	height: 100vh;
+	width: 100vw;
+	background: rgba(255, 255, 255, .8);
+	backdrop-filter: blur(15px);
+	opacity: 0;
+	transition: opacity 100ms;
+	z-index: var(--mask-index);
+	pointer-events: none;
+
+	&.imlui-dialog-is-display {
+		opacity: 1;
+		pointer-events: auto;
+
+		.imlui-dialog-container {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
+
+	&.imlui-dialog-is-mouse-on-right {
+		.imlui-dialog-close-button-left {
+			opacity: 0;
+		}
+
+		.imlui-dialog-close-button-right {
+			opacity: 1;
+		}
+	}
+
+	&:not(.imlui-dialog-is-mouse-on-right) {
+		.imlui-dialog-close-button-left {
+			opacity: 1;
+		}
+
+		.imlui-dialog-close-button-right {
+			opacity: 0;
+		}
+	}
+
+	.imlui-dialog-container {
+		position: relative;
+		opacity: 0;
+		transform-origin: center;
+		transform: scale(.8);
+		will-change: transform;
+		transition: opacity 500ms, transform 300ms;
+
+		.imlui-dialog-close-button-left,
+		.imlui-dialog-close-button-right {
+			position: absolute;
+			top: 50%;
+			transform: translateY(-50%);
+			background: rgba(0, 0, 0, .5);
+			height: 58px;
+			padding: 1rem;
+			cursor: pointer;
+			border-radius: 50px;
+			transition: background 100ms, color 100ms, opacity 300ms;
+
+			* {
+				font-size: 30px;
+				font-weight: 700;
+				line-height: 30px;
+				color: var(--text-color-white);
+			}
+
+			&:hover {
+				background: rgba(0, 0, 0, .6);
+			}
+
+			&:active {
+				background: rgba(0, 0, 0, .3);
+			}
+		}
+
+		.imlui-dialog-close-button-left {
+			left: -100px;
+		}
+
+		.imlui-dialog-close-button-right {
+			right: -100px;
+		}
+
+		.imlui-dialog-box {
+			position: relative;
+			width: 1000px;
+			height: 650px;
+			background: var(--background-color-white);
+			border-radius: 15px;
+			box-shadow: var(--box-shadow-for-dialogue);
+			overflow: hidden;
+
+			>* {
+				position: absolute;
+				overflow: hidden;
+			}
+		}
+	}
+}
