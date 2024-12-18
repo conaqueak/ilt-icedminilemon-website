@@ -11,5 +11,6 @@ export * as Input from './Input/index';
 export * as Dialog from './Dialog/index';
 export * as Switch from './Switch/index';
 export * as Tooltip from './Tooltip/index';
+export * as Tip from './Tip/index';
 
 export * as Loading from './Loading/index';
