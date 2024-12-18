@@ -1,0 +1,30 @@
+.imlui-tip {
+	display: flex;
+	padding: 15px;
+	border-radius: 5px;
+	border: 1px solid var(--color-theme-4);
+	background: var(--color-theme-1);
+
+	.imlui-tip-icon {
+		img {
+			width: 20px;
+			height: 20px;
+		}
+	}
+
+	.imlui-tip-message {
+		display: flex;
+		flex-direction: column;
+
+		>*:not(:first-child) {
+			margin-top: 10px;
+		}
+
+		.imlui-tip-title {
+			>* {
+				font-size: 16px;
+				font-weight: 700;
+			}
+		}
+	}
+}
