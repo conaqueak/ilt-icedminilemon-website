@@ -1,0 +1,62 @@
+.imlui-upload {
+
+	.imlui-upload-drop-area {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		border: 1px dashed var(--color-gray-5);
+		border-radius: 8px;
+		cursor: pointer;
+
+		&:hover {
+			border: 1px dashed var(--color-theme-5);
+		}
+
+		>*:not(:first-child) {
+			margin-top: 10px;
+		}
+
+		.imlui-upload-drop-area-icon {
+			* {
+				font-size: 35px;
+				color: var(--color-gray-7);
+			}
+		}
+
+		.imlui-upload-drop-area-text {
+			text-align: center;
+
+			* {
+				font-size: 12px;
+				color: var(--color-gray-7);
+			}
+		}
+	}
+
+	.imlui-upload-save-list {
+		margin-top: 8px;
+
+		ul {
+			li {
+				>div {
+					display: flex;
+					align-items: center;
+
+					>*:not(:first-child) {
+						margin-left: 6px;
+					}
+
+					* {
+						overflow: hidden;
+						text-overflow: ellipsis;
+					}
+
+					span {
+						flex: 1;
+					}
+				}
+			}
+		}
+	}
+}
