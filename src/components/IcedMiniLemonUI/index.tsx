@@ -13,5 +13,6 @@ export * as Switch from './Switch/index';
 export * as Tooltip from './Tooltip/index';
 export * as Tip from './Tip/index';
 export * as Upload from './Upload/index';
+export * as Skeleton from './Skeleton/index';
 
 export * as Loading from './Loading/index';
