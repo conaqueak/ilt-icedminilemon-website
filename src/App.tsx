@@ -7,8 +7,11 @@ import {
 } from 'react-router-dom';
 import { observer } from 'mobx-react';
 
+import * as IMLUI from '@/components/IcedMiniLemonUI/index';
+
 // 常驻组件
 import Notification from '@/components/Notification';
+import Authentication from '@/components/Authentication';
 
 // 状态管理仓库
 import GlobalStore from '@/stores/global';
@@ -32,6 +35,15 @@ export default observer(function App() {
 			<div className="app">
 				<RouterProvider router={router} />
 			</div>
+			<IMLUI.Dialog.default
+				contentNode={<Authentication />}
+				width={'1000px'}
+				maxHeight={'650px'}
+				isOpen={AuthenticationStore.isAuthenticationDialogueOpen}
+				manualClosable={true}
+				manualCloseHandler={() => { AuthenticationStore.updateIsAuthenticationDialogueOpen(false) }}
+				leaveAnimationDurationMS={300}
+			/>
 			<Notification />
 			{GlobalStore.isGlobalMaskOpen ? <div id="icedminilemon-mask" className={GlobalStore.globalMaskClassName} /> : undefined}
 		</>
