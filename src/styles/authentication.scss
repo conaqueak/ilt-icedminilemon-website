@@ -1,0 +1,419 @@
+#iml-authentication {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    // 初始样式
+    >.container {
+        position: relative;
+        width: 1000px;
+        height: 650px;
+        background: var(--background-color-white);
+        border-radius: 15px;
+        overflow: hidden;
+
+        >* {
+            position: absolute;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        // 背景
+        >.background {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            filter: blur(30px);
+
+            >* {
+                position: absolute;
+                border-radius: 100%;
+                transition: all 1s;
+            }
+
+            >.circle-register {
+                bottom: -570px;
+                left: -450px;
+                height: 1000px;
+                width: 1000px;
+                background: orange;
+            }
+
+            >.circle-findback {
+                top: -440px;
+                left: -350px;
+                height: 800px;
+                width: 800px;
+                background: #7ADA35;
+            }
+
+        }
+
+        // 登录界面
+        >.login {
+            top: 0;
+            right: 0;
+
+            >.content>* {
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+                text-wrap: wrap;
+
+                >.section-title {
+                    margin: 4rem 0 2rem;
+
+                    >* {
+                        margin-top: 5px;
+                    }
+
+                    >.title {
+                        font-size: 1.5rem;
+                        font-weight: 700;
+                    }
+
+                    ul {
+                        list-style: disc;
+                    }
+
+                    li {
+                        margin-left: 1.5rem;
+                    }
+                }
+
+                >.section-field {
+                    flex: 1;
+
+                    >*:not(:first-child) {
+                        margin-top: 1rem;
+                    }
+                }
+
+                >.section-button {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-top: 2rem;
+
+                    >*:not(:first-child) {
+                        margin-left: 1rem;
+                    }
+                }
+
+            }
+        }
+
+        // 注册界面
+        >.register {
+            top: 800px;
+            left: -800px;
+
+            >.content>* {
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+                text-wrap: wrap;
+
+                >.section-title {
+                    margin: 4rem 0 2rem;
+
+                    >* {
+                        margin-top: 5px;
+                    }
+
+                    >.title {
+                        font-size: 1.5rem;
+                        font-weight: 700;
+                    }
+
+                    ul {
+                        list-style: disc;
+                    }
+
+                    li {
+                        margin-left: 1.5rem;
+                    }
+                }
+
+                >.section-field {
+                    flex: 1;
+
+                    >*:not(:first-child) {
+                        margin-top: 1rem;
+                    }
+                }
+
+                >.section-button {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-top: 2rem;
+
+                    >*:not(:first-child) {
+                        margin-left: 1rem;
+                    }
+                }
+            }
+        }
+
+        // 重置界面
+        >.reset {
+            top: -800px;
+            left: -800px;
+
+            >.content>* {
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+                text-wrap: wrap;
+
+                >.section-title {
+                    margin: 4rem 0 2rem;
+
+                    >* {
+                        margin-top: 5px;
+                    }
+
+                    >.title {
+                        font-size: 1.5rem;
+                        font-weight: 700;
+                    }
+
+                    ul {
+                        list-style: disc;
+                    }
+
+                    li {
+                        margin-left: 1.5rem;
+                    }
+                }
+
+                >.section-field {
+                    flex: 1;
+
+                    >*:not(:first-child) {
+                        margin-top: 1rem;
+                    }
+                }
+
+                >.section-button {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-top: 2rem;
+
+                    >*:not(:first-child) {
+                        margin-left: 1rem;
+                    }
+                }
+
+            }
+        }
+
+        // 登录界面中的注册引导
+        >.register-guide {
+            bottom: 80px;
+            left: 60px;
+        }
+
+        // 登录界面中的重置引导
+        >.reset-guide {
+            top: 60px;
+            left: 60px;
+        }
+
+        // 注册界面中的登录引导
+        >.register-login-guide {
+            display: flex;
+            flex-direction: column;
+            align-items: end;
+            top: 1000px;
+            right: 1000px;
+        }
+
+        // 重置界面中的登录引导
+        >.reset-login-guide {
+            display: flex;
+            flex-direction: column;
+            align-items: end;
+            top: -200px;
+            left: -200px;
+        }
+
+        // 注册、登录、重置界面的统一样式
+        >.register,
+        >.login,
+        >.reset {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 50%;
+            height: 100%;
+            padding: 5rem;
+            transition: all 1s;
+
+            >.logo {
+                width: 200px;
+            }
+
+            >.title {
+                font-size: 1.3rem;
+            }
+
+            >.content {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                width: 340px;
+                flex: 1;
+
+                >.phase-1,
+                >.phase-2,
+                >.phase-3,
+                >.phase-4 {
+                    position: absolute;
+                    opacity: 0;
+                    z-index: -1;
+                    transition: .5s all;
+                }
+            }
+        }
+
+        // 各引导的统一样式
+        >.register-guide,
+        >.reset-guide,
+        >.register-login-guide,
+        >.reset-login-guide {
+            transition: all 1s;
+
+            >*:not(:first-child) {
+                margin-top: 1rem;
+            }
+
+            p {
+                font-size: 2rem;
+                font-weight: 700;
+                color: var(--text-color-white);
+            }
+        }
+    }
+
+    // 注册模式界面位置样式
+    &.--mode-register {
+        >.container {
+            >.background>.circle-register {
+                bottom: 250px;
+                left: 450px;
+            }
+
+            >.background>.circle-findback {
+                top: -760px;
+                left: -820px;
+            }
+
+            >.register {
+                top: 0;
+                left: 0;
+            }
+
+            >.register-guide {
+                bottom: 660px;
+                left: 1060px;
+            }
+
+            >.reset-guide {
+                top: -290px;
+                left: -110px;
+            }
+
+            >.register-login-guide {
+                top: 60px;
+                right: 60px;
+            }
+        }
+    }
+
+    // 登录模式界面位置样式
+    &.--mode-login {}
+
+    // 重置模式界面位置样式
+    &.--mode-reset {
+        >.container {
+            >.background>.circle-register {
+                bottom: -900px;
+                left: -900px;
+            }
+
+            >.background>.circle-findback {
+                top: 260px;
+                left: 540px;
+            }
+
+            >.reset {
+                top: 0;
+                left: 0;
+            }
+
+            >.register-guide {
+                bottom: -160px;
+                left: -400px;
+            }
+
+            >.reset-guide {
+                top: 680px;
+                left: 1140px;
+            }
+
+            >.reset-login-guide {
+                top: 480px;
+                left: 640px;
+            }
+        }
+    }
+
+    // 注册与重置模式界面位置样式
+    &.--mode-register,
+    &.--mode-reset {
+        >.container {
+            >.login {
+                top: -1000px;
+                right: -800px;
+            }
+        }
+    }
+
+    // 注册模式阶段样式
+    &.--mode-register {
+
+        &.--phase-1>.container>.register>.content>.phase-1,
+        &.--phase-2>.container>.register>.content>.phase-2,
+        &.--phase-3>.container>.register>.content>.phase-3,
+        &.--phase-4>.container>.register>.content>.phase-4 {
+            display: flex;
+            opacity: 1;
+            z-index: 1;
+        }
+    }
+
+    // 登录模式阶段样式
+    &.--mode-login {
+
+        &.--phase-1>.container>.login>.content>.phase-1,
+        &.--phase-2>.container>.login>.content>.phase-2 {
+            display: flex;
+            opacity: 1;
+            z-index: 1;
+        }
+    }
+
+    // 重置模式阶段样式
+    &.--mode-reset {
+
+        &.--phase-1>.container>.reset>.content>.phase-1,
+        &.--phase-2>.container>.reset>.content>.phase-2,
+        &.--phase-3>.container>.reset>.content>.phase-3 {
+            display: flex;
+            opacity: 1;
+            z-index: 1;
+        }
+    }
+}
