@@ -12,6 +12,7 @@ import * as IMLUI from '@/components/IcedMiniLemonUI/index';
 // 常驻组件
 import Notification from '@/components/Notification';
 import Authentication from '@/components/Authentication';
+import Profile from '@/components/Profile';
 
 // 状态管理仓库
 import GlobalStore from '@/stores/global';
@@ -42,6 +43,15 @@ export default observer(function App() {
 				isOpen={AuthenticationStore.isAuthenticationDialogueOpen}
 				manualClosable={true}
 				manualCloseHandler={() => { AuthenticationStore.updateIsAuthenticationDialogueOpen(false) }}
+				leaveAnimationDurationMS={300}
+			/>
+			<IMLUI.Dialog.default
+				contentNode={<Profile />}
+				width={'1000px'}
+				maxHeight={'650px'}
+				isOpen={ProfileStore.isProfileDialogueOpen}
+				manualClosable={true}
+				manualCloseHandler={() => { ProfileStore.updateIsProfileDialogueOpen(false) }}
 				leaveAnimationDurationMS={300}
 			/>
 			<Notification />
