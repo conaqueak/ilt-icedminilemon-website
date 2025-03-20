@@ -9,6 +9,9 @@ import { observer } from 'mobx-react';
 
 import * as IMLUI from '@/components/IcedMiniLemonUI/index';
 
+// 路由组件
+import IMLLayout from '@/components/IcedMiniLemon/Index';
+
 // 常驻组件
 import Notification from '@/components/Notification';
 import Authentication from '@/components/Authentication';
@@ -22,7 +25,7 @@ import ProfileStore from '@/stores/profile';
 const router = createBrowserRouter(
 	createRoutesFromElements(
 		<>
-			<Route path="/" element={<div />}>
+			<Route path="/" element={<IMLLayout />}>
 				<Route path="/*" element={<Navigate to="/" />} />
 				<Route path="/" element={<div />} />
 			</Route>
