@@ -1,0 +1,155 @@
+#icedminilemon>.footer {
+	display: flex;
+	justify-content: center;
+	background-color: #ffffff;
+	border-top: 1px solid #eaeaea;
+	padding: var(--universal-container-padding);
+	width: 100%;
+	z-index: 1;
+
+	>.container {
+		display: flex;
+		flex-direction: column;
+		max-width: var(--universal-container-max-width);
+		width: 100%;
+
+		>.menu {
+			display: flex;
+			flex-wrap: wrap;
+			margin-top: 2rem;
+
+			>.menu-section {
+				margin-bottom: 3rem;
+
+				>*:not(:first-child) {
+					margin-top: 1rem;
+				}
+
+				&:not(:last-child) {
+					margin-right: 2rem;
+				}
+
+				h1 {
+					font-weight: 700;
+				}
+
+				a {
+					color: #8f8f8f;
+
+					&:hover {
+						color: #393939;
+					}
+				}
+
+				>ul {
+					li:not(:first-child) {
+						margin-top: .5rem;
+					}
+				}
+
+				>.logo {
+					height: 2.5rem;
+				}
+
+				>.section-qrcode {
+					display: flex;
+					flex-wrap: wrap;
+
+					>*:not(:last-child) {
+						margin-right: 1rem;
+					}
+
+					img {
+						height: 100px;
+					}
+				}
+
+				>.section-icon {
+					ul {
+						display: flex;
+						flex-wrap: wrap;
+
+						>*:not(:last-child) {
+							margin-right: 1rem;
+						}
+
+						li {
+							display: flex;
+							justify-content: center;
+							align-items: center;
+						}
+					}
+
+					a {
+						display: flex;
+						justify-content: center;
+						align-items: center;
+
+						* {
+							color: #8f8f8f;
+
+							&:hover {
+								color: #393939;
+							}
+						}
+					}
+
+					i::before {
+						height: 3rem;
+						width: 3rem;
+						font-size: 2rem;
+					}
+				}
+
+				&:nth-child(2),
+				&:nth-child(3) {
+					flex: 1;
+				}
+
+				&:nth-child(4) {
+					flex: 2;
+				}
+
+				@media (max-width: $media-screen-max-width-1200) {
+
+					&:nth-child(2),
+					&:nth-child(3) {
+						flex: auto;
+						width: 120px;
+					}
+
+					&:nth-child(4) {
+						flex: auto;
+						width: 200px;
+					}
+				}
+
+				@media (max-width: $media-screen-max-width-800) {
+					&:first-child {
+						width: 100%;
+					}
+				}
+			}
+		}
+
+		>.horizontal-divider {
+			height: 1px;
+			width: 100%;
+			background-color: #dadada;
+		}
+
+		>.copyright {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			line-height: 1.5rem;
+			margin-top: 1rem;
+			font-size: 1rem;
+			text-align: center;
+
+			@media (max-width: $media-screen-max-width-600) {
+				flex-direction: column;
+			}
+		}
+	}
+}
