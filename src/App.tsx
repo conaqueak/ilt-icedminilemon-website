@@ -11,6 +11,7 @@ import * as IMLUI from '@/components/IcedMiniLemonUI/index';
 
 // 路由组件
 import IMLLayout from '@/components/IcedMiniLemon/Index';
+import IMLHome from '@/components/IcedMiniLemon/contents/Home';
 
 // 常驻组件
 import Notification from '@/components/Notification';
@@ -27,7 +28,7 @@ const router = createBrowserRouter(
 		<>
 			<Route path="/" element={<IMLLayout />}>
 				<Route path="/*" element={<Navigate to="/" />} />
-				<Route path="/" element={<div />} />
+				<Route path="/" element={<IMLHome />} />
 			</Route>
 		</>
 	)
