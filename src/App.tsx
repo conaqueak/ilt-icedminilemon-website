@@ -14,6 +14,7 @@ import IMLLayout from '@/components/IcedMiniLemon/Index';
 import IMLHome from '@/components/IcedMiniLemon/contents/Home';
 import IMLConsoleLayout from '@/components/IcedMiniLemon/components/Console/Index';
 import IMLConsoleOverview from '@/components/IcedMiniLemon/components/Console/contents/Overview/Overview';
+import IMLConsoleUser from '@/components/IcedMiniLemon/components/Console/contents/User/User';
 
 // 常驻组件
 import Notification from '@/components/Notification';
@@ -35,6 +36,7 @@ const router = createBrowserRouter(
 			<Route path="/console" element={<IMLConsoleLayout />}>
 				<Route path="/console/*" element={<Navigate to="/console/" />} />
 				<Route path="/console/" element={<IMLConsoleOverview />} />
+				<Route path="/console/user" element={<IMLConsoleUser />} />
 			</Route>
 		</>
 	)
